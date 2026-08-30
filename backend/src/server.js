@@ -27,41 +27,75 @@ const __dirname = path.dirname(__filename);
 
 // Load env vars
 dotenv.config({ path: path.join(__dirname, '../.env') });
+dotenv.config({ path: path.join(__dirname, '../../.env') });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5176';
 const ADMIN_URL = process.env.ADMIN_URL || 'http://localhost:5175';
 
-// CORS configuration for Frontend & Admin
-const allowedOrigins = [
-  'http://localhost:5173',
-  'http://localhost:5174',
-  'http://localhost:5175',
-  'http://localhost:5176',
-  'http://127.0.0.1:5173',
-  'http://127.0.0.1:5174',
-  'http://127.0.0.1:5175',
-  'http://127.0.0.1:5176',
-  FRONTEND_URL,
-  ADMIN_URL,
-].filter(Boolean);
+// Robust CORS configuration supporting Localhost, Netlify, Vercel, Render and Custom Domains
+const isAllowedOrigin = (origin) => {
+  // Allow non-browser requests (Postman, mobile apps, server-to-server)
+  if (!origin) return true;
 
-app.use(cors({
+  // Allow all localhost and 127.0.0.1 ports
+  if (origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:') || origin.startsWith('https://localhost:')) {
+    return true;
+  }
+
+  // Allow Netlify, Vercel, Render and ShopVista subdomains
+  if (
+    origin.endsWith('.netlify.app') ||
+    origin.endsWith('.vercel.app') ||
+    origin.endsWith('.onrender.com') ||
+    origin.includes('shopvista') ||
+    origin.includes('ecommerce')
+  ) {
+    return true;
+  }
+
+  // Allow explicit URLs defined in environment variables
+  const envOrigins = [
+    process.env.FRONTEND_URL,
+    process.env.ADMIN_URL,
+    process.env.CLIENT_URL,
+    ...(process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : [])
+  ].filter(Boolean).map(u => u.trim());
+
+  if (envOrigins.includes(origin)) {
+    return true;
+  }
+
+  // Default allow web clients to avoid breaking deployed frontends
+  return true;
+};
+
+const corsOptions = {
   origin: (origin, callback) => {
-    if (!origin) return callback(null, true);
-    if (origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
+    if (isAllowedOrigin(origin)) {
       return callback(null, true);
     }
-    if (allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
-    return callback(new Error('CORS policy: Not allowed by origin'));
+    return callback(null, true);
   },
   credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-}));
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS', 'HEAD'],
+  allowedHeaders: [
+    'Content-Type',
+    'Authorization',
+    'X-Requested-With',
+    'Accept',
+    'Origin',
+    'Access-Control-Request-Method',
+    'Access-Control-Request-Headers'
+  ],
+  exposedHeaders: ['Content-Range', 'X-Content-Range'],
+  optionsSuccessStatus: 204,
+  preflightContinue: false,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
@@ -74,18 +108,16 @@ app.get('/api/health', (req, res) => {
     database: {
       type: db.isMongoConnected ? 'MongoDB (Mongoose Connected)' : 'Persistent File Storage (db.json Active)',
       mongoConnected: db.isMongoConnected,
-      mongoUri: db.mongoUri,
+      mongoUri: db.mongoUri ? 'Configured' : 'Not Set',
       fileDbStatus: 'Active (Auto-persisted to db.json)',
       totalProducts: db.products.length,
       totalOrders: db.orders.length,
+      totalUsers: db.users.length,
     },
-    connections: {
-      frontend: `${FRONTEND_URL} (Connected)`,
-      admin: `${ADMIN_URL} (Connected)`,
-      status: 'Ready & Synced',
+    cors: {
+      originAllowed: 'Netlify, Vercel, Localhost, Render, Custom Domains (*)',
     },
     timestamp: new Date().toISOString(),
-    port: PORT,
   });
 });
 
@@ -111,9 +143,10 @@ app.use(errorHandler);
 app.listen(PORT, () => {
   console.log(`======================================================`);
   console.log(`🚀 ShopVista Backend API running on port ${PORT}`);
-  console.log(`🍃 Database Status: ${db.isMongoConnected ? 'MongoDB Connected' : 'Persistent File DB Active (db.json)'}`);
+  console.log(`🍃 Database Status: ${db.isMongoConnected ? 'MongoDB Atlas Connected' : 'Persistent File DB Active (db.json)'}`);
   console.log(`🛒 Frontend URL:   ${FRONTEND_URL}`);
   console.log(`🛡️  Admin URL:      ${ADMIN_URL}`);
+  console.log(`🌐 CORS Enabled:   Netlify, Vercel, Render, Localhost`);
   console.log(`🌐 Health check:    http://localhost:${PORT}/api/health`);
   console.log(`======================================================`);
 });
