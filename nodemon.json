@@ -1,0 +1,21 @@
+{
+  "watch": [
+    "backend/src/controllers",
+    "backend/src/routes",
+    "backend/src/services",
+    "backend/src/middleware",
+    "backend/src/models",
+    "backend/src/config",
+    "backend/src/server.js"
+  ],
+  "ignore": [
+    "backend/src/data/*",
+    "src/data/*",
+    "*.json",
+    "node_modules",
+    "frontend",
+    "admin"
+  ],
+  "ext": "js,mjs,cjs"
+}
+

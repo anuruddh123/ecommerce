@@ -1,0 +1,102 @@
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import useStore from '../../store/useStore';
+
+export default function HeroBanner() {
+  const { banners } = useStore();
+  const activeBanners = banners.filter(b => b.active).sort((a, b) => a.displayOrder - b.displayOrder);
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    if (activeBanners.length <= 1) return;
+    const timer = setInterval(() => setCurrent(prev => (prev + 1) % activeBanners.length), 5000);
+    return () => clearInterval(timer);
+  }, [activeBanners.length]);
+
+  if (!activeBanners.length) return null;
+
+  const banner = activeBanners[current];
+
+  return (
+    <div className="relative h-[500px] md:h-[600px] overflow-hidden rounded-2xl mx-4 mt-4">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={banner._id}
+          initial={{ opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.95 }}
+          transition={{ duration: 0.6 }}
+          className="absolute inset-0"
+        >
+          <img
+            src={banner.image}
+            alt={banner.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
+
+          {/* Content */}
+          <div className="absolute inset-0 flex items-center px-8 md:px-16">
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="max-w-xl"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-white/20 text-xs text-indigo-300 mb-4"
+              >
+                ✨ Limited Time Offer
+              </motion.div>
+              <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4">
+                {banner.title}
+              </h1>
+              <p className="text-slate-300 text-base md:text-lg mb-8 leading-relaxed">
+                {banner.subtitle}
+              </p>
+              <Link
+                to={banner.buttonUrl || '/products'}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-xl font-semibold shadow-xl shadow-indigo-500/30 transition-all hover:gap-3"
+              >
+                {banner.buttonText || 'Shop Now'}
+                <ArrowRight size={16} />
+              </Link>
+            </motion.div>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Controls */}
+      {activeBanners.length > 1 && (
+        <>
+          <button
+            onClick={() => setCurrent((current - 1 + activeBanners.length) % activeBanners.length)}
+            className="absolute left-4 top-1/2 -translate-y-1/2 p-2 glass rounded-full border border-white/10 text-white hover:bg-white/20 transition-all"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <button
+            onClick={() => setCurrent((current + 1) % activeBanners.length)}
+            className="absolute right-4 top-1/2 -translate-y-1/2 p-2 glass rounded-full border border-white/10 text-white hover:bg-white/20 transition-all"
+          >
+            <ChevronRight size={20} />
+          </button>
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+            {activeBanners.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrent(i)}
+                className={`transition-all duration-300 rounded-full ${i === current ? 'w-6 h-2 bg-indigo-500' : 'w-2 h-2 bg-white/40'}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

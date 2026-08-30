@@ -1,0 +1,1019 @@
+{
+  "products": [
+    {
+      "name": "Apple iPhone 16",
+      "slug": "apple-iphone-16",
+      "sku": "",
+      "brand": "Apple",
+      "brandId": "br1",
+      "category": "Electronics",
+      "categoryId": "cat1",
+      "price": 75000,
+      "discountPrice": 69900,
+      "discountPercentage": 7,
+      "stock": 32,
+      "lowStockThreshold": 10,
+      "shortDescription": "Apple iPhone 16 with powerful A18 chip, stunning display, advanced camera system, and sleek design. Fast, smooth, and reliable for everyday use, entertainment, and photography.\n",
+      "description": "Apple iPhone 16 with powerful A18 chip, stunning display, advanced camera system, and sleek design. Fast, smooth, and reliable for everyday use, entertainment, and photography.\n",
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQdspu-TVowI8apqDD2BnT-q5JUXXpqxAz0GRZ94SF1m6fLnvcsLlah_my8bpcq2sNSGddvA8Sc4aVGoiTUAgwAkH5YrMeVVRWP8vgsgAm5kAerPKErbiR-BU8",
+      "images": [
+        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQdspu-TVowI8apqDD2BnT-q5JUXXpqxAz0GRZ94SF1m6fLnvcsLlah_my8bpcq2sNSGddvA8Sc4aVGoiTUAgwAkH5YrMeVVRWP8vgsgAm5kAerPKErbiR-BU8"
+      ],
+      "tags": [],
+      "colors": [],
+      "sizes": [],
+      "featured": false,
+      "trending": false,
+      "bestSeller": false,
+      "newArrival": false,
+      "active": true,
+      "specifications": {},
+      "_id": "p1788011791774",
+      "rating": 5,
+      "reviewCount": 0,
+      "createdAt": "2026-08-29T13:56:31.774Z",
+      "updatedAt": "2026-08-29T15:49:30.637Z"
+    },
+    {
+      "name": "Puma Retro Classic Sneakers",
+      "price": 5499,
+      "discountPrice": 3499,
+      "stock": 20,
+      "category": "Fashion",
+      "categoryId": "cat2",
+      "brand": "Nike",
+      "brandId": "br1",
+      "thumbnail": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+      "description": "Retro style sneakers with cushioned comfort.",
+      "featured": true,
+      "trending": true,
+      "_id": "p1788011640512",
+      "slug": "puma-retro-classic-sneakers-1788011640512",
+      "rating": 5,
+      "reviewCount": 0,
+      "active": true,
+      "createdAt": "2026-08-29T13:54:00.512Z",
+      "updatedAt": "2026-08-29T13:54:00.512Z"
+    },
+    {
+      "name": "Nike Air Max Dynamic Sneakers",
+      "price": 9999,
+      "discountPrice": 6999,
+      "stock": 15,
+      "category": "Fashion",
+      "categoryId": "cat2",
+      "brand": "Nike",
+      "brandId": "br1",
+      "thumbnail": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+      "description": "Premium running shoes with air-cushioning comfort.",
+      "featured": true,
+      "trending": true,
+      "_id": "p1788011106655",
+      "slug": "nike-air-max-dynamic-sneakers-1788011106655",
+      "rating": 5,
+      "reviewCount": 0,
+      "active": true,
+      "createdAt": "2026-08-29T13:45:06.655Z",
+      "updatedAt": "2026-08-29T13:45:06.655Z"
+    },
+    {
+      "name": "Men Classic Premium Leather Jacket",
+      "price": 7999,
+      "discountPrice": 4999,
+      "stock": 24,
+      "category": "Fashion",
+      "categoryId": "cat2",
+      "brand": "Nike",
+      "brandId": "br1",
+      "thumbnail": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80",
+      "description": "Genuine high-grade leather biker jacket.",
+      "featured": true,
+      "trending": true,
+      "_id": "p1787820685699",
+      "slug": "men-classic-premium-leather-jacket-1787820685699",
+      "rating": 5,
+      "reviewCount": 0,
+      "active": true,
+      "createdAt": "2026-08-27T08:51:25.699Z",
+      "updatedAt": "2026-08-27T08:51:25.699Z"
+    }
+  ],
+  "categories": [
+    {
+      "_id": "cat1",
+      "name": "Electronics",
+      "slug": "electronics",
+      "icon": "⚡",
+      "image": "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80",
+      "description": "Latest gadgets and electronics",
+      "productCount": 145,
+      "active": true,
+      "displayOrder": 1
+    },
+    {
+      "_id": "cat2",
+      "name": "Fashion",
+      "slug": "fashion",
+      "icon": "👗",
+      "image": "https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&q=80",
+      "description": "Trendy fashion for everyone",
+      "productCount": 289,
+      "active": true,
+      "displayOrder": 2
+    },
+    {
+      "_id": "cat3",
+      "name": "Home & Living",
+      "slug": "home-living",
+      "icon": "🏠",
+      "image": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80",
+      "description": "Beautiful home decor and furniture",
+      "productCount": 178,
+      "active": true,
+      "displayOrder": 3
+    },
+    {
+      "_id": "cat4",
+      "name": "Sports",
+      "slug": "sports",
+      "icon": "⚽",
+      "image": "https://images.unsplash.com/photo-1517649763962-0c623066013b?w=400&q=80",
+      "description": "Sports equipment and accessories",
+      "productCount": 92,
+      "active": true,
+      "displayOrder": 4
+    },
+    {
+      "_id": "cat5",
+      "name": "Beauty",
+      "slug": "beauty",
+      "icon": "💄",
+      "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&q=80",
+      "description": "Beauty and skincare products",
+      "productCount": 134,
+      "active": true,
+      "displayOrder": 5
+    },
+    {
+      "_id": "cat6",
+      "name": "Books",
+      "slug": "books",
+      "icon": "📚",
+      "image": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80",
+      "description": "Books for every interest",
+      "productCount": 67,
+      "active": true,
+      "displayOrder": 6
+    },
+    {
+      "_id": "cat7",
+      "name": "Automotive",
+      "slug": "automotive",
+      "icon": "🚗",
+      "image": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&q=80",
+      "description": "Car accessories and parts",
+      "productCount": 43,
+      "active": true,
+      "displayOrder": 7
+    },
+    {
+      "_id": "cat8",
+      "name": "Gaming",
+      "slug": "gaming",
+      "icon": "🎮",
+      "image": "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=400&q=80",
+      "description": "Gaming gear and accessories",
+      "productCount": 88,
+      "active": true,
+      "displayOrder": 8
+    }
+  ],
+  "subcategories": [
+    {
+      "_id": "sub1",
+      "name": "Smartphones",
+      "categoryId": "cat1",
+      "slug": "smartphones",
+      "active": true
+    },
+    {
+      "_id": "sub2",
+      "name": "Laptops",
+      "categoryId": "cat1",
+      "slug": "laptops",
+      "active": true
+    },
+    {
+      "_id": "sub3",
+      "name": "Headphones",
+      "categoryId": "cat1",
+      "slug": "headphones",
+      "active": true
+    },
+    {
+      "_id": "sub4",
+      "name": "Cameras",
+      "categoryId": "cat1",
+      "slug": "cameras",
+      "active": true
+    },
+    {
+      "_id": "sub5",
+      "name": "Men's Clothing",
+      "categoryId": "cat2",
+      "slug": "mens-clothing",
+      "active": true
+    },
+    {
+      "_id": "sub6",
+      "name": "Women's Clothing",
+      "categoryId": "cat2",
+      "slug": "womens-clothing",
+      "active": true
+    },
+    {
+      "_id": "sub7",
+      "name": "Furniture",
+      "categoryId": "cat3",
+      "slug": "furniture",
+      "active": true
+    },
+    {
+      "_id": "sub8",
+      "name": "Fitness Equipment",
+      "categoryId": "cat4",
+      "slug": "fitness",
+      "active": true
+    }
+  ],
+  "brands": [
+    {
+      "_id": "br1",
+      "name": "Apple",
+      "slug": "apple",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
+      "active": true
+    },
+    {
+      "_id": "br2",
+      "name": "Samsung",
+      "slug": "samsung",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg",
+      "active": true
+    },
+    {
+      "_id": "br3",
+      "name": "Sony",
+      "slug": "sony",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Sony_logo.svg",
+      "active": true
+    },
+    {
+      "_id": "br4",
+      "name": "Nike",
+      "slug": "nike",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg",
+      "active": true
+    },
+    {
+      "_id": "br5",
+      "name": "Adidas",
+      "slug": "adidas",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg",
+      "active": true
+    },
+    {
+      "_id": "br6",
+      "name": "OnePlus",
+      "slug": "oneplus",
+      "logo": null,
+      "active": true
+    },
+    {
+      "_id": "br7",
+      "name": "Bose",
+      "slug": "bose",
+      "logo": null,
+      "active": true
+    },
+    {
+      "_id": "br8",
+      "name": "Dell",
+      "slug": "dell",
+      "logo": null,
+      "active": true
+    }
+  ],
+  "banners": [
+    {
+      "_id": "ban1",
+      "title": "Next-Gen Technology",
+      "subtitle": "Discover the future of electronics with up to 40% off on premium gadgets",
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
+      "buttonText": "Shop Electronics",
+      "buttonUrl": "/products?category=electronics",
+      "active": true,
+      "displayOrder": 1,
+      "startDate": "2024-01-01",
+      "endDate": "2025-12-31"
+    },
+    {
+      "_id": "ban2",
+      "title": "Summer Fashion Sale",
+      "subtitle": "Refresh your wardrobe with trending styles at unbeatable prices",
+      "image": "https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1200&q=80",
+      "buttonText": "Explore Fashion",
+      "buttonUrl": "/products?category=fashion",
+      "active": true,
+      "displayOrder": 2,
+      "startDate": "2024-01-01",
+      "endDate": "2025-12-31"
+    },
+    {
+      "_id": "ban3",
+      "title": "Home Makeover Sale",
+      "subtitle": "Transform your space with premium furniture and decor",
+      "image": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80",
+      "buttonText": "Shop Home",
+      "buttonUrl": "/products?category=home-living",
+      "active": true,
+      "displayOrder": 3,
+      "startDate": "2024-01-01",
+      "endDate": "2025-12-31"
+    }
+  ],
+  "coupons": [
+    {
+      "code": "SPECIAL365",
+      "description": "Flat 100 rupees off on order above 999.",
+      "discountType": "fixed",
+      "discountValue": 100,
+      "minOrderValue": 999,
+      "maxDiscount": 500,
+      "usageLimit": 100,
+      "perUserLimit": 1,
+      "startDate": "2026-08-29",
+      "endDate": "2026-09-30",
+      "active": true,
+      "_id": "coup1788012095492",
+      "usedCount": 2,
+      "createdAt": "2026-08-29T14:01:35.492Z"
+    }
+  ],
+  "offers": [],
+  "flashSale": {
+    "_id": "fs1",
+    "title": "⚡ Flash Sale",
+    "subtitle": "Grab the best deals before they're gone!",
+    "endTime": "2026-08-27T16:39:19.054Z",
+    "products": [
+      "p1",
+      "p3",
+      "p7",
+      "p12"
+    ],
+    "active": true
+  },
+  "reviews": [],
+  "homepageSections": {
+    "hero": {
+      "enabled": true,
+      "title": "Hero Banner",
+      "order": 1
+    },
+    "categories": {
+      "enabled": true,
+      "title": "Shop by Category",
+      "subtitle": "Find exactly what you're looking for",
+      "order": 2
+    },
+    "featured": {
+      "enabled": true,
+      "title": "Featured Products",
+      "subtitle": "Handpicked just for you",
+      "order": 3
+    },
+    "flashSale": {
+      "enabled": true,
+      "title": "⚡ Flash Sale",
+      "subtitle": "Limited time offers - grab before it's gone!",
+      "order": 4
+    },
+    "trending": {
+      "enabled": true,
+      "title": "Trending Now",
+      "subtitle": "What everyone's buying",
+      "order": 5
+    },
+    "newArrivals": {
+      "enabled": true,
+      "title": "New Arrivals",
+      "subtitle": "Fresh drops you'll love",
+      "order": 6
+    },
+    "bestSellers": {
+      "enabled": true,
+      "title": "Best Sellers",
+      "subtitle": "Most loved by our customers",
+      "order": 7
+    },
+    "brands": {
+      "enabled": true,
+      "title": "Top Brands",
+      "subtitle": "Shop your favorite brands",
+      "order": 8
+    },
+    "reviews": {
+      "enabled": true,
+      "title": "Customer Reviews",
+      "subtitle": "What our customers are saying",
+      "order": 9
+    },
+    "newsletter": {
+      "enabled": true,
+      "title": "Join Our Community",
+      "subtitle": "Get exclusive deals and latest updates",
+      "order": 10
+    }
+  },
+  "orders": [
+    {
+      "_id": "ord1788020947454",
+      "orderNumber": "SV-2026-947454",
+      "userId": "guest",
+      "customerName": "Anuruddh Tiwari",
+      "customerEmail": "customer@example.com",
+      "products": [
+        {
+          "productId": "p1787820685699",
+          "name": "Men Classic Premium Leather Jacket",
+          "quantity": 1,
+          "price": 4999,
+          "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80"
+        }
+      ],
+      "subtotal": 4999,
+      "discount": 0,
+      "couponDiscount": 100,
+      "couponCode": "SPECIAL365",
+      "shipping": 0,
+      "tax": 900,
+      "total": 5799,
+      "address": {
+        "fullName": "Anuruddh Tiwari",
+        "phone": "7307122757",
+        "address": "Andha Kua Main Road",
+        "city": "Kanpur",
+        "state": "Uttar Pradesh",
+        "postalCode": "208027",
+        "country": "India",
+        "type": "home",
+        "_id": "addr1788020934050",
+        "isDefault": true
+      },
+      "paymentMethod": "upi",
+      "paymentStatus": "paid",
+      "orderStatus": "confirmed",
+      "trackingNumber": "TRK-838364129",
+      "timeline": [
+        {
+          "status": "Order Placed",
+          "date": "2026-08-29T16:29:07.454Z",
+          "completed": true
+        },
+        {
+          "status": "Confirmed",
+          "date": "2026-08-29T16:29:07.454Z",
+          "completed": true
+        },
+        {
+          "status": "Processing",
+          "date": null,
+          "completed": false
+        },
+        {
+          "status": "Packed",
+          "date": null,
+          "completed": false
+        },
+        {
+          "status": "Shipped",
+          "date": null,
+          "completed": false
+        },
+        {
+          "status": "Out for Delivery",
+          "date": null,
+          "completed": false
+        },
+        {
+          "status": "Delivered",
+          "date": null,
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-08-29T16:29:07.454Z"
+    },
+    {
+      "_id": "ord1788012840467",
+      "orderNumber": "SV-2026-840467",
+      "userId": "guest",
+      "customerName": "Rahul Sharma",
+      "customerEmail": "rahul@example.com",
+      "products": [
+        {
+          "productId": "p1788011791774",
+          "name": "Apple iPhone 16",
+          "quantity": 1,
+          "price": 69900,
+          "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQdspu-TVowI8apqDD2BnT-q5JUXXpqxAz0GRZ94SF1m6fLnvcsLlah_my8bpcq2sNSGddvA8Sc4aVGoiTUAgwAkH5YrMeVVRWP8vgsgAm5kAerPKErbiR-BU8"
+        }
+      ],
+      "subtotal": 69900,
+      "discount": 0,
+      "couponDiscount": 0,
+      "couponCode": null,
+      "shipping": 0,
+      "tax": 12582,
+      "total": 82482,
+      "address": {
+        "fullName": "Rahul Sharma",
+        "email": "rahul@example.com",
+        "phone": "9876543210",
+        "address": "MG Road",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001"
+      },
+      "paymentMethod": "cod",
+      "paymentStatus": "pending",
+      "orderStatus": "shipped",
+      "trackingNumber": "TRK-711558042",
+      "timeline": [
+        {
+          "status": "Order Placed",
+          "date": "2026-08-29T14:14:00.467Z",
+          "completed": true
+        },
+        {
+          "status": "Confirmed",
+          "date": "2026-08-29T14:14:00.467Z",
+          "completed": true
+        },
+        {
+          "status": "Processing",
+          "date": "2026-08-29T14:23:56.241Z",
+          "completed": true
+        },
+        {
+          "status": "Packed",
+          "date": "2026-08-29T14:23:56.250Z",
+          "completed": true
+        },
+        {
+          "status": "Shipped",
+          "date": "2026-08-29T14:23:56.250Z",
+          "completed": true
+        },
+        {
+          "status": "Out for Delivery",
+          "date": null,
+          "completed": false
+        },
+        {
+          "status": "Delivered",
+          "date": null,
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-08-29T14:14:00.467Z"
+    },
+    {
+      "_id": "ord1788012213644",
+      "orderNumber": "SV-2026-213644",
+      "userId": "guest",
+      "customerName": "Satvik",
+      "customerEmail": "customer@example.com",
+      "products": [
+        {
+          "productId": "p1788011791774",
+          "name": "Apple iPhone 16",
+          "quantity": 1,
+          "price": 69900,
+          "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQdspu-TVowI8apqDD2BnT-q5JUXXpqxAz0GRZ94SF1m6fLnvcsLlah_my8bpcq2sNSGddvA8Sc4aVGoiTUAgwAkH5YrMeVVRWP8vgsgAm5kAerPKErbiR-BU8"
+        }
+      ],
+      "subtotal": 69900,
+      "discount": 0,
+      "couponDiscount": 100,
+      "couponCode": "SPECIAL365",
+      "shipping": 0,
+      "tax": 12582,
+      "total": 82382,
+      "address": {
+        "fullName": "Satvik",
+        "phone": "7355277723",
+        "address": "Andha Kua Main Road",
+        "city": "Kanpur",
+        "state": "Uttar Pradesh",
+        "postalCode": "208027",
+        "country": "India",
+        "type": "home",
+        "_id": "addr1788012191345",
+        "isDefault": true
+      },
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "orderStatus": "delivered",
+      "trackingNumber": "TRK-529244274",
+      "timeline": [
+        {
+          "status": "Order Placed",
+          "date": "2026-08-29T14:03:33.644Z",
+          "completed": true
+        },
+        {
+          "status": "Confirmed",
+          "date": "2026-08-29T14:03:33.644Z",
+          "completed": true
+        },
+        {
+          "status": "Processing",
+          "date": "2026-08-29T14:03:53.075Z",
+          "completed": true
+        },
+        {
+          "status": "Packed",
+          "date": "2026-08-29T14:16:08.264Z",
+          "completed": true
+        },
+        {
+          "status": "Shipped",
+          "date": "2026-08-29T14:49:59.332Z",
+          "completed": true
+        },
+        {
+          "status": "Out for Delivery",
+          "date": "2026-08-29T14:53:40.980Z",
+          "completed": true
+        },
+        {
+          "status": "Delivered",
+          "date": "2026-08-29T14:53:40.980Z",
+          "completed": true
+        }
+      ],
+      "createdAt": "2026-08-29T14:03:33.644Z"
+    }
+  ],
+  "users": [
+    {
+      "_id": "usr1",
+      "name": "Super Admin",
+      "email": "admin@shopvista.com",
+      "password": "admin123",
+      "role": "superadmin",
+      "active": true,
+      "createdAt": "2024-01-01T00:00:00Z",
+      "avatar": null,
+      "phone": "9000000000",
+      "totalOrders": 0,
+      "totalSpent": 0
+    },
+    {
+      "_id": "usr2",
+      "name": "Rahul Sharma",
+      "email": "rahul@example.com",
+      "password": "user123",
+      "role": "user",
+      "active": true,
+      "createdAt": "2024-01-15T00:00:00Z",
+      "avatar": null,
+      "phone": "9876543210",
+      "totalOrders": 2,
+      "totalSpent": 197926
+    },
+    {
+      "_id": "usr3",
+      "name": "Priya Patel",
+      "email": "priya@example.com",
+      "password": "user123",
+      "role": "user",
+      "active": true,
+      "createdAt": "2024-02-01T00:00:00Z",
+      "avatar": null,
+      "phone": "9765432109",
+      "totalOrders": 5,
+      "totalSpent": 45000
+    },
+    {
+      "_id": "usr4",
+      "name": "Arjun Kumar",
+      "email": "arjun@example.com",
+      "password": "user123",
+      "role": "user",
+      "active": true,
+      "createdAt": "2024-02-15T00:00:00Z",
+      "avatar": null,
+      "phone": "9654321098",
+      "totalOrders": 3,
+      "totalSpent": 230000
+    },
+    {
+      "_id": "usr5",
+      "name": "Sneha Reddy",
+      "email": "sneha@example.com",
+      "password": "user123",
+      "role": "manager",
+      "active": true,
+      "createdAt": "2024-03-01T00:00:00Z",
+      "avatar": null,
+      "phone": "9543210987",
+      "totalOrders": 8,
+      "totalSpent": 78000
+    },
+    {
+      "_id": "usr1788009488644",
+      "name": "Satvik",
+      "email": "satvik065@gmail.com",
+      "password": "sat@123",
+      "phone": "7355277723",
+      "role": "user",
+      "active": true,
+      "createdAt": "2026-08-29T13:18:08.644Z",
+      "avatar": null,
+      "totalOrders": 0,
+      "totalSpent": 0,
+      "resetCode": "741003",
+      "resetCodeExpires": 1788021727382
+    },
+    {
+      "_id": "usr1788017751193",
+      "name": "Vikas Kumar",
+      "email": "user_1788017751192@example.com",
+      "password": "newBrandPassword123",
+      "phone": "9876543210",
+      "role": "user",
+      "active": true,
+      "createdAt": "2026-08-29T15:35:51.193Z",
+      "avatar": null,
+      "totalOrders": 0,
+      "totalSpent": 0
+    },
+    {
+      "_id": "usr1788018134964",
+      "name": "Anuruddh Tiwari",
+      "email": "anuruddhtiwari2022@gmail.com",
+      "password": "anu@123",
+      "phone": "7307122757",
+      "role": "user",
+      "active": true,
+      "createdAt": "2026-08-29T15:42:14.964Z",
+      "avatar": null,
+      "totalOrders": 0,
+      "totalSpent": 0,
+      "resetPasswordToken": "9060d917b67f3f14deb631bfad6ec16cc20a42724cbdeea29483853faf76326c",
+      "resetPasswordExpires": 1788089813416
+    },
+    {
+      "_id": "usr1788019598679",
+      "name": "Aman Verma",
+      "email": "mobile_user_1788019598620@example.com",
+      "password": "newSecurePassword999",
+      "phone": "9819598620",
+      "phoneVerified": true,
+      "role": "user",
+      "active": true,
+      "createdAt": "2026-08-29T16:06:38.679Z",
+      "avatar": null,
+      "totalOrders": 0,
+      "totalSpent": 0
+    },
+    {
+      "_id": "usr1788082723911",
+      "name": "Pooja Sharma",
+      "email": "email_user_1788082723471@example.com",
+      "password": "initialPass123",
+      "phone": "9988776655",
+      "role": "user",
+      "active": true,
+      "createdAt": "2026-08-30T09:38:43.911Z",
+      "avatar": null,
+      "totalOrders": 0,
+      "totalSpent": 0,
+      "resetPasswordToken": "b1f9c09200e762e36838ec80547c5f12b17117b851aabe6ac9b93ad6e02f107f",
+      "resetPasswordExpires": 1788086323956
+    },
+    {
+      "_id": "usr1788082783556",
+      "name": "Pooja Sharma",
+      "email": "email_user_1788082783117@example.com",
+      "password": "brandNewPassword999",
+      "phone": "9988776655",
+      "role": "user",
+      "active": true,
+      "createdAt": "2026-08-30T09:39:43.556Z",
+      "avatar": null,
+      "totalOrders": 0,
+      "totalSpent": 0
+    },
+    {
+      "_id": "usr1788086123992",
+      "name": "Aakash Verma",
+      "email": "user_verify_1788086123957@example.com",
+      "password": "BrandNewStrongPass#2026",
+      "phone": "9876543210",
+      "emailVerified": true,
+      "role": "user",
+      "active": true,
+      "createdAt": "2026-08-30T10:35:23.992Z",
+      "avatar": null,
+      "totalOrders": 0,
+      "totalSpent": 0
+    }
+  ],
+  "settings": {
+    "storeName": "ShopVista",
+    "tagline": "Shop Everything. Save Big.",
+    "logo": null,
+    "contactEmail": "support@shopvista.com",
+    "phone": "+91 1800-SHOPVISTA",
+    "address": "123 Commerce Street, Mumbai, Maharashtra - 400001",
+    "currency": "INR",
+    "currencySymbol": "₹",
+    "taxRate": 18,
+    "shippingCharge": 99,
+    "freeShippingThreshold": 999,
+    "maintenanceMode": false,
+    "socialLinks": {
+      "facebook": "https://facebook.com/shopvista",
+      "instagram": "https://instagram.com/shopvista",
+      "twitter": "https://twitter.com/shopvista",
+      "youtube": "https://youtube.com/shopvista"
+    }
+  },
+  "analytics": {
+    "totalRevenue": 170663,
+    "totalOrders": 3,
+    "totalCustomers": 12456,
+    "totalProducts": 1205,
+    "pendingOrders": 234,
+    "deliveredOrders": 2456,
+    "cancelledOrders": 157,
+    "lowStockProducts": 23,
+    "activeCoupons": 8,
+    "activeOffers": 5,
+    "averageOrderValue": 3003,
+    "conversionRate": 3.8,
+    "revenueByMonth": [
+      {
+        "month": "Jan",
+        "revenue": 520000
+      },
+      {
+        "month": "Feb",
+        "revenue": 680000
+      },
+      {
+        "month": "Mar",
+        "revenue": 750000
+      },
+      {
+        "month": "Apr",
+        "revenue": 920000
+      },
+      {
+        "month": "May",
+        "revenue": 1100000
+      },
+      {
+        "month": "Jun",
+        "revenue": 1350000
+      },
+      {
+        "month": "Jul",
+        "revenue": 890000
+      },
+      {
+        "month": "Aug",
+        "revenue": 1020000
+      },
+      {
+        "month": "Sep",
+        "revenue": 680000
+      },
+      {
+        "month": "Oct",
+        "revenue": 450000
+      },
+      {
+        "month": "Nov",
+        "revenue": 187230
+      },
+      {
+        "month": "Dec",
+        "revenue": 0
+      }
+    ],
+    "ordersByStatus": [
+      {
+        "status": "Delivered",
+        "count": 2456
+      },
+      {
+        "status": "Pending",
+        "count": 234
+      },
+      {
+        "status": "Shipped",
+        "count": 156
+      },
+      {
+        "status": "Cancelled",
+        "count": 157
+      },
+      {
+        "status": "Processing",
+        "count": 89
+      }
+    ],
+    "topProducts": [
+      {
+        "name": "Premium Wireless Headphones Pro",
+        "sales": 456,
+        "revenue": 2735544
+      },
+      {
+        "name": "iPhone 15 Pro Max",
+        "sales": 123,
+        "revenue": 18437700
+      },
+      {
+        "name": "Bose QuietComfort Earbuds II",
+        "sales": 234,
+        "revenue": 5147766
+      },
+      {
+        "name": "Nike Air Max 270",
+        "sales": 567,
+        "revenue": 5669433
+      },
+      {
+        "name": "Adidas Ultraboost 23",
+        "sales": 345,
+        "revenue": 4829655
+      }
+    ],
+    "salesByCategory": [
+      {
+        "category": "Electronics",
+        "value": 45,
+        "revenue": 3845000
+      },
+      {
+        "category": "Fashion",
+        "value": 25,
+        "revenue": 2136000
+      },
+      {
+        "category": "Sports",
+        "value": 15,
+        "revenue": 1282000
+      },
+      {
+        "category": "Home & Living",
+        "value": 10,
+        "revenue": 854000
+      },
+      {
+        "category": "Beauty",
+        "value": 5,
+        "revenue": 427000
+      }
+    ]
+  },
+  "notifications": [
+    {
+      "_id": "n1788020947454",
+      "type": "order",
+      "message": "New order #SV-2026-947454 received for ₹5,799",
+      "read": false,
+      "createdAt": "2026-08-29T16:29:07.555Z"
+    },
+    {
+      "_id": "n1788012840467",
+      "type": "order",
+      "message": "New order #SV-2026-840467 received for ₹82,482",
+      "read": false,
+      "createdAt": "2026-08-29T14:14:00.489Z"
+    },
+    {
+      "_id": "n1788012213644",
+      "type": "order",
+      "message": "New order #SV-2026-213644 received for ₹82,382",
+      "read": false,
+      "createdAt": "2026-08-29T14:03:33.691Z"
+    }
+  ],
+  "lastUpdated": "2026-08-30T10:36:53.416Z"
+}

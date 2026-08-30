@@ -1,0 +1,19 @@
+{
+  "watch": [
+    "src/controllers",
+    "src/routes",
+    "src/services",
+    "src/middleware",
+    "src/models",
+    "src/config",
+    "src/server.js"
+  ],
+  "ignore": [
+    "src/data/*",
+    "data/*",
+    "*.json",
+    "node_modules"
+  ],
+  "ext": "js,mjs,cjs"
+}
+
