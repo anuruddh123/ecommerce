@@ -1,6 +1,40 @@
 {
   "products": [
     {
+      "name": "Hard Premium Tennis Bat (Beige)",
+      "slug": "hard-premium-tennis-bat-beige",
+      "sku": "",
+      "brand": "Generic",
+      "brandId": "br_generic",
+      "category": "Sports",
+      "categoryId": "cat4",
+      "price": 2999,
+      "discountPrice": 1999,
+      "discountPercentage": 33,
+      "stock": 49,
+      "lowStockThreshold": 10,
+      "shortDescription": "Sports Wing, Double Blade - Kerala Scoop - Hard Premium Tennis Bat (Beige) \nRecommended Use: For 90-gram Tennis balls.\nHigh quality Premium Kashmir Willow Bat.\nKerala Scoop bat.\nBat Weight: 930-980 grams.\nBlade Width: 1.5 Inch.\nBat Height: 35 Inch.\nBat Width: 4.5 Inch.",
+      "description": "Sports Wing, Double Blade - Kerala Scoop - Hard Premium Tennis Bat (Beige) \nRecommended Use: For 90-gram Tennis balls.\nHigh quality Premium Kashmir Willow Bat.\nKerala Scoop bat.\nBat Weight: 930-980 grams.\nBlade Width: 1.5 Inch.\nBat Height: 35 Inch.\nBat Width: 4.5 Inch.",
+      "thumbnail": "https://www.sportswing.in/cdn/shop/files/SportsWing_DoubleBlade-KeralaScoop-HardPremiumTennisBat_Beige_ClearanceSale_1.jpg?v=1757746957",
+      "images": [
+        "https://www.sportswing.in/cdn/shop/files/SportsWing_DoubleBlade-KeralaScoop-HardPremiumTennisBat_Beige_ClearanceSale_1.jpg?v=1757746957"
+      ],
+      "tags": [],
+      "colors": [],
+      "sizes": [],
+      "featured": false,
+      "trending": false,
+      "bestSeller": false,
+      "newArrival": false,
+      "active": true,
+      "specifications": {},
+      "_id": "p1798177877043",
+      "rating": 5,
+      "reviewCount": 0,
+      "createdAt": "2026-12-25T05:51:17.043Z",
+      "updatedAt": "2026-12-25T05:51:17.043Z"
+    },
+    {
       "name": "Apple iPhone 16",
       "slug": "apple-iphone-16",
       "sku": "",
@@ -438,6 +472,83 @@
   },
   "orders": [
     {
+      "_id": "ord1798178379385",
+      "orderNumber": "SV-2026-379385",
+      "userId": "guest",
+      "customerName": "rahul",
+      "customerEmail": "customer@example.com",
+      "products": [
+        {
+          "productId": "p1798177877043",
+          "name": "Hard Premium Tennis Bat (Beige)",
+          "quantity": 1,
+          "price": 1999,
+          "image": "https://www.sportswing.in/cdn/shop/files/SportsWing_DoubleBlade-KeralaScoop-HardPremiumTennisBat_Beige_ClearanceSale_1.jpg?v=1757746957"
+        }
+      ],
+      "subtotal": 1999,
+      "discount": 0,
+      "couponDiscount": 0,
+      "couponCode": null,
+      "shipping": 0,
+      "tax": 360,
+      "total": 2359,
+      "address": {
+        "fullName": "rahul",
+        "phone": "1234567890",
+        "address": "Andha Kua Main Road",
+        "city": "Kanpur",
+        "state": "Uttar Pradesh",
+        "postalCode": "208027",
+        "country": "India",
+        "type": "home",
+        "_id": "addr1798178355286",
+        "isDefault": true
+      },
+      "paymentMethod": "upi",
+      "paymentStatus": "paid",
+      "orderStatus": "delivered",
+      "trackingNumber": "TRK-772244776",
+      "timeline": [
+        {
+          "status": "Order Placed",
+          "date": "2026-12-25T05:59:39.385Z",
+          "completed": true
+        },
+        {
+          "status": "Confirmed",
+          "date": "2026-12-25T05:59:39.385Z",
+          "completed": true
+        },
+        {
+          "status": "Processing",
+          "date": "2026-12-25T06:03:21.820Z",
+          "completed": true
+        },
+        {
+          "status": "Packed",
+          "date": "2026-12-25T06:03:21.820Z",
+          "completed": true
+        },
+        {
+          "status": "Shipped",
+          "date": "2026-12-25T06:03:45.645Z",
+          "completed": true
+        },
+        {
+          "status": "Out for Delivery",
+          "date": "2026-12-25T06:04:01.553Z",
+          "completed": true
+        },
+        {
+          "status": "Delivered",
+          "date": "2026-12-25T06:04:01.553Z",
+          "completed": true
+        }
+      ],
+      "createdAt": "2026-12-25T05:59:39.385Z"
+    },
+    {
       "_id": "ord1788020947454",
       "orderNumber": "SV-2026-947454",
       "userId": "guest",
@@ -830,6 +941,20 @@
       "avatar": null,
       "totalOrders": 0,
       "totalSpent": 0
+    },
+    {
+      "_id": "usr1798178162266",
+      "name": "rahul",
+      "email": "rahul@gmail.com",
+      "password": "rahul@123",
+      "phone": "1234567890",
+      "emailVerified": true,
+      "role": "user",
+      "active": true,
+      "createdAt": "2026-12-25T05:56:02.266Z",
+      "avatar": null,
+      "totalOrders": 0,
+      "totalSpent": 0
     }
   ],
   "settings": {
@@ -853,8 +978,8 @@
     }
   },
   "analytics": {
-    "totalRevenue": 170663,
-    "totalOrders": 3,
+    "totalRevenue": 173022,
+    "totalOrders": 4,
     "totalCustomers": 12456,
     "totalProducts": 1205,
     "pendingOrders": 234,
@@ -994,6 +1119,13 @@
   },
   "notifications": [
     {
+      "_id": "n1798178379386",
+      "type": "order",
+      "message": "New order #SV-2026-379385 received for ₹2,359",
+      "read": false,
+      "createdAt": "2026-12-25T05:59:39.646Z"
+    },
+    {
       "_id": "n1788020947454",
       "type": "order",
       "message": "New order #SV-2026-947454 received for ₹5,799",
@@ -1015,5 +1147,5 @@
       "createdAt": "2026-08-29T14:03:33.691Z"
     }
   ],
-  "lastUpdated": "2026-08-30T10:36:53.416Z"
+  "lastUpdated": "2026-12-25T06:04:01.553Z"
 }
