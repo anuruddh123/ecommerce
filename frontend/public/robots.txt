@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shopvistaaa.netlify.app/sitemap.xml
