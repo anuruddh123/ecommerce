@@ -35,7 +35,7 @@ function CountdownTimer({ endTime }) {
             key={val}
             initial={{ scale: 1.2 }}
             animate={{ scale: 1 }}
-            className="neu w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold text-white"
+            className="neu w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold text-white tabular-nums"
           >
             {pad(val)}
           </motion.div>
@@ -97,6 +97,10 @@ export default function FlashSale() {
                       <img
                         src={product.thumbnail}
                         alt={product.name}
+                        width={400}
+                        height={400}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>

@@ -9,12 +9,13 @@ import { toast } from 'react-hot-toast';
 import useStore from '../store/useStore';
 import ProductCard from '../components/product/ProductCard';
 import StarRating from '../components/ui/StarRating';
+import { Skeleton } from '../components/ui/Skeleton';
 import { formatCurrency, getColorName, formatDate } from '../utils/helpers';
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { products, reviews, addToCart, addToWishlist, removeFromWishlist, isInWishlist, addReview, currentUser, isAuthenticated } = useStore();
+  const { products, reviews, addToCart, addToWishlist, removeFromWishlist, isInWishlist, addReview, currentUser, isAuthenticated, dataLoaded } = useStore();
 
   const product = products.find(p => p.slug === slug);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -34,6 +35,25 @@ export default function ProductDetailPage() {
     document.title = `${product.name} - ShopVista`;
     window.scrollTo(0, 0);
   }, [product, slug]);
+
+  if (!product && !dataLoaded) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-[70vh]" aria-busy="true">
+        <Skeleton className="h-4 w-56 mb-6" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-12">
+          <Skeleton className="w-full aspect-square rounded-2xl" />
+          <div className="space-y-4">
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-9 w-4/5" />
+            <Skeleton className="h-5 w-40" />
+            <Skeleton className="h-10 w-48" />
+            <Skeleton className="h-24 w-full" />
+            <Skeleton className="h-12 w-full" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (!product) {
     return (
@@ -157,6 +177,11 @@ export default function ProductDetailPage() {
               <img
                 src={images[selectedImage]}
                 alt={product.name}
+                width={600}
+                height={600}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             )}
@@ -194,7 +219,15 @@ export default function ProductDetailPage() {
                   onClick={() => setSelectedImage(i)}
                   className={`w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${selectedImage === i ? 'border-indigo-500' : 'border-transparent opacity-60 hover:opacity-100'}`}
                 >
-                  <img src={img} alt={`${product.name} ${i+1}`} className="w-full h-full object-cover" />
+                  <img
+                    src={img}
+                    alt={`${product.name} ${i+1}`}
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
                 </button>
               ))}
             </div>

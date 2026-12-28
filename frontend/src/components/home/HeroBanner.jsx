@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import useStore from '../../store/useStore';
 
 export default function HeroBanner() {
-  const { banners } = useStore();
+  const { banners, dataLoaded } = useStore();
   const activeBanners = banners.filter(b => b.active).sort((a, b) => a.displayOrder - b.displayOrder);
   const [current, setCurrent] = useState(0);
 
@@ -15,13 +15,36 @@ export default function HeroBanner() {
     return () => clearInterval(timer);
   }, [activeBanners.length]);
 
-  if (!activeBanners.length) return null;
+  // Reserve exact hero height while banners load from API to prevent CLS
+  if (!activeBanners.length) {
+    if (!dataLoaded) {
+      return (
+        <div
+          className="relative h-[500px] md:h-[600px] overflow-hidden rounded-2xl mx-4 mt-4 bg-[#1a1a2e] border border-white/5"
+          aria-busy="true"
+          aria-label="Loading featured banner"
+        >
+          <div className="absolute inset-0 shimmer" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
+          <div className="relative h-full flex items-center px-8 md:px-16">
+            <div className="max-w-xl w-full space-y-4">
+              <div className="h-6 w-36 rounded-full bg-white/10" />
+              <div className="h-10 md:h-14 w-4/5 rounded-xl bg-white/10" />
+              <div className="h-5 w-2/3 rounded-lg bg-white/10" />
+              <div className="h-12 w-36 rounded-xl bg-white/10 mt-4" />
+            </div>
+          </div>
+        </div>
+      );
+    }
+    return null;
+  }
 
-  const banner = activeBanners[current];
+  const banner = activeBanners[current] || activeBanners[0];
 
   return (
-    <div className="relative h-[500px] md:h-[600px] overflow-hidden rounded-2xl mx-4 mt-4">
-      <AnimatePresence mode="wait">
+    <div className="relative h-[500px] md:h-[600px] overflow-hidden rounded-2xl mx-4 mt-4 bg-[#1a1a2e]">
+      <AnimatePresence initial={false} mode="wait">
         <motion.div
           key={banner._id}
           initial={{ opacity: 0, scale: 1.05 }}
@@ -33,6 +56,11 @@ export default function HeroBanner() {
           <img
             src={banner.image}
             alt={banner.title}
+            width={1200}
+            height={600}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />

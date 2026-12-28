@@ -85,7 +85,7 @@ export default function Navbar() {
   return (
     <>
       {/* Top bar */}
-      <div className="bg-gradient-to-r from-indigo-900/80 to-purple-900/80 text-xs text-slate-300 py-1.5 px-4 text-center">
+      <div className="bg-gradient-to-r from-indigo-900/80 to-purple-900/80 text-xs text-slate-300 py-1.5 px-4 text-center min-h-[28px]">
         🎉 Free shipping on orders above ₹999 | Use code <span className="text-amber-400 font-semibold">SAVE20</span> for 20% OFF
       </div>
 
@@ -383,7 +383,7 @@ export default function Navbar() {
                         onClick={() => setSearchOpen(false)}
                         className="flex items-center gap-3 p-3 hover:bg-white/5 transition-colors border-b border-white/5"
                       >
-                        <img src={product.thumbnail} alt={product.name} className="w-10 h-10 rounded-lg object-cover" />
+                        <img src={product.thumbnail} alt={product.name} width={40} height={40} loading="lazy" decoding="async" className="w-10 h-10 rounded-lg object-cover flex-shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm text-white truncate">{product.name}</p>
                           <p className="text-xs text-slate-400">{product.category}</p>

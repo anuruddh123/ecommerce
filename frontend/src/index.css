@@ -202,10 +202,33 @@ input[type="range"]::-webkit-slider-thumb {
   animation: cart-shake 0.3s ease-in-out;
 }
 
-/* Responsive image */
-img {
-  max-width: 100%;
-  height: auto;
+/* Skeleton shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Responsive image (kept in base layer so Tailwind height utilities like h-full work properly) */
+@layer base {
+  img {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 /* Selection color */

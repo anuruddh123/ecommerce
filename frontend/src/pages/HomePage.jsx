@@ -7,9 +7,10 @@ import HeroBanner from '../components/home/HeroBanner';
 import FlashSale from '../components/home/FlashSale';
 import SectionHeader from '../components/home/SectionHeader';
 import ProductCard from '../components/product/ProductCard';
+import { ProductCardSkeleton, Skeleton } from '../components/ui/Skeleton';
 
 export default function HomePage() {
-  const { products = [], categories = [], brands = [], reviews = [], homepageSections = {} } = useStore();
+  const { products = [], categories = [], brands = [], reviews = [], homepageSections = {}, dataLoaded } = useStore();
 
   useEffect(() => {
     document.title = 'ShopVista - Premium E-Commerce Platform';
@@ -26,7 +27,7 @@ export default function HomePage() {
   const sections = homepageSections || {};
 
   return (
-    <div className="space-y-12 pb-12">
+    <div className="space-y-12 pb-12 min-h-screen">
       {/* Hero Banner */}
       {sections.hero?.enabled !== false && <HeroBanner />}
 
@@ -59,7 +60,7 @@ export default function HomePage() {
       </div>
 
       {/* Categories */}
-      {sections.categories?.enabled !== false && activeCategories.length > 0 && (
+      {sections.categories?.enabled !== false && (!dataLoaded || activeCategories.length > 0) && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title={sections.categories?.title || 'Shop by Category'}
@@ -68,25 +69,32 @@ export default function HomePage() {
             viewAllLabel="All Categories"
           />
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-            {activeCategories.map((cat, i) => (
-              <motion.div
-                key={cat._id || i}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: i * 0.05 }}
-                whileHover={{ y: -4, scale: 1.02 }}
-              >
-                <Link
-                  to={`/products?category=${cat._id}`}
-                  className="clay block p-4 text-center group cursor-pointer hover:bg-white/5 transition-all"
-                >
-                  <div className="text-3xl mb-2 group-hover:scale-110 transition-transform inline-block">
-                    {cat.icon || '🛍️'}
+            {!dataLoaded
+              ? Array.from({ length: 8 }).map((_, i) => (
+                  <div key={i} className="clay p-4 flex flex-col items-center justify-center gap-2 min-h-[96px]">
+                    <Skeleton className="w-8 h-8 rounded-lg" />
+                    <Skeleton className="h-3 w-14" />
                   </div>
-                  <p className="text-white text-xs font-semibold truncate">{cat.name}</p>
-                </Link>
-              </motion.div>
-            ))}
+                ))
+              : activeCategories.map((cat, i) => (
+                  <motion.div
+                    key={cat._id || i}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: i * 0.05 }}
+                    whileHover={{ y: -4, scale: 1.02 }}
+                  >
+                    <Link
+                      to={`/products?category=${cat._id}`}
+                      className="clay block p-4 text-center group cursor-pointer hover:bg-white/5 transition-all min-h-[96px]"
+                    >
+                      <div className="text-3xl mb-2 group-hover:scale-110 transition-transform inline-block">
+                        {cat.icon || '🛍️'}
+                      </div>
+                      <p className="text-white text-xs font-semibold truncate">{cat.name}</p>
+                    </Link>
+                  </motion.div>
+                ))}
           </div>
         </section>
       )}
@@ -95,7 +103,20 @@ export default function HomePage() {
       <FlashSale />
 
       {/* Latest Products from Store Catalog */}
-      {activeProducts.length > 0 && (
+      {!dataLoaded ? (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-busy="true">
+          <SectionHeader
+            title="Products in Store"
+            subtitle="Browse live catalog items"
+            viewAllLink="/products"
+          />
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <ProductCardSkeleton key={i} />
+            ))}
+          </div>
+        </section>
+      ) : activeProducts.length > 0 ? (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title="Products in Store"
@@ -108,10 +129,10 @@ export default function HomePage() {
             ))}
           </div>
         </section>
-      )}
+      ) : null}
 
       {/* Empty State if No Products in Store */}
-      {activeProducts.length === 0 && (
+      {dataLoaded && activeProducts.length === 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
           <div className="clay max-w-md mx-auto p-8 rounded-2xl">
             <Package size={40} className="text-indigo-400 mx-auto mb-3" />
