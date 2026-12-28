@@ -10,7 +10,15 @@ import ProductCard from '../components/product/ProductCard';
 import { ProductCardSkeleton, Skeleton } from '../components/ui/Skeleton';
 
 export default function HomePage() {
-  const { products = [], categories = [], brands = [], reviews = [], homepageSections = {}, dataLoaded } = useStore();
+  const {
+    products = [],
+    categories = [],
+    brands = [],
+    reviews = [],
+    homepageSections = {},
+    categoriesLoaded,
+    productsLoaded,
+  } = useStore();
 
   useEffect(() => {
     document.title = 'ShopVista - Premium E-Commerce Platform';
@@ -60,7 +68,7 @@ export default function HomePage() {
       </div>
 
       {/* Categories */}
-      {sections.categories?.enabled !== false && (!dataLoaded || activeCategories.length > 0) && (
+      {sections.categories?.enabled !== false && (!categoriesLoaded || activeCategories.length > 0) && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title={sections.categories?.title || 'Shop by Category'}
@@ -69,7 +77,7 @@ export default function HomePage() {
             viewAllLabel="All Categories"
           />
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-            {!dataLoaded
+            {!categoriesLoaded
               ? Array.from({ length: 8 }).map((_, i) => (
                   <div key={i} className="clay p-4 flex flex-col items-center justify-center gap-2 min-h-[96px]">
                     <Skeleton className="w-8 h-8 rounded-lg" />
@@ -103,7 +111,7 @@ export default function HomePage() {
       <FlashSale />
 
       {/* Latest Products from Store Catalog */}
-      {!dataLoaded ? (
+      {!productsLoaded ? (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-busy="true">
           <SectionHeader
             title="Products in Store"
@@ -132,7 +140,7 @@ export default function HomePage() {
       ) : null}
 
       {/* Empty State if No Products in Store */}
-      {dataLoaded && activeProducts.length === 0 && (
+      {productsLoaded && activeProducts.length === 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
           <div className="clay max-w-md mx-auto p-8 rounded-2xl">
             <Package size={40} className="text-indigo-400 mx-auto mb-3" />

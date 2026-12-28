@@ -1,6 +1,29 @@
 import { create } from 'zustand';
 import api from '../services/api';
 
+const CACHE_KEY = 'shopvista_home_cache_v1';
+
+const readCachedHomeData = () => {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+};
+
+const writeCachedHomeData = (partial) => {
+  try {
+    const existing = readCachedHomeData() || {};
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ ...existing, ...partial, updatedAt: Date.now() }));
+  } catch {}
+};
+
+const cachedHome = typeof window !== 'undefined' ? readCachedHomeData() : null;
+
 const useStore = create((set, get) => ({
   // ====================== AUTH STATE ======================
   currentUser: null,
@@ -79,12 +102,12 @@ const useStore = create((set, get) => ({
   categories: [],
   subcategories: [],
   brands: [],
-  banners: [],
+  banners: Array.isArray(cachedHome?.banners) ? cachedHome.banners : [],
   coupons: [],
   offers: [],
   flashSale: null,
   reviews: [],
-  homepageSections: {
+  homepageSections: cachedHome?.homepageSections || {
     hero: { enabled: true },
     categories: { enabled: true, title: 'Shop by Category' },
     featured: { enabled: true, title: 'Featured Products' },
@@ -102,71 +125,87 @@ const useStore = create((set, get) => ({
     currencySymbol: '₹',
   },
   notifications: [],
+  bannersLoaded: Array.isArray(cachedHome?.banners) && cachedHome.banners.length > 0,
+  categoriesLoaded: false,
+  productsLoaded: false,
   dataLoaded: false,
   dataLoading: false,
 
-  // Fetch Live Data from Backend API
+  // Fetch Live Data from Backend API progressively so critical above-the-fold content (banners) never waits on slower endpoints
   fetchInitialData: async () => {
     set({ dataLoading: true });
     try {
-      const [
-        prodRes, catRes, brandRes, bannerRes, offerRes,
-        settingsRes, reviewRes, couponRes
-      ] = await Promise.allSettled([
-        api.get('/products?limit=500'),
-        api.get('/categories'),
+      const bannersTask = api.get('/banners').then((res) => {
+        const next = { bannersLoaded: true };
+        if (res.data?.banners) next.banners = res.data.banners;
+        if (res.data?.homepageSections) next.homepageSections = res.data.homepageSections;
+        set(next);
+        writeCachedHomeData({
+          ...(res.data?.banners ? { banners: res.data.banners } : {}),
+          ...(res.data?.homepageSections ? { homepageSections: res.data.homepageSections } : {}),
+        });
+      }).catch(() => {
+        set({ bannersLoaded: true });
+      });
+
+      const categoriesTask = api.get('/categories').then((res) => {
+        const next = { categoriesLoaded: true };
+        if (res.data?.data) next.categories = res.data.data;
+        if (res.data?.subcategories) next.subcategories = res.data.subcategories;
+        set(next);
+      }).catch(() => {
+        set({ categoriesLoaded: true });
+      });
+
+      const productsTask = api.get('/products?limit=500').then((res) => {
+        const next = { productsLoaded: true };
+        if (res.data?.data) next.products = res.data.data;
+        set(next);
+      }).catch(() => {
+        set({ productsLoaded: true });
+      });
+
+      const secondaryTask = Promise.allSettled([
         api.get('/brands'),
-        api.get('/banners'),
         api.get('/offers'),
         api.get('/settings'),
         api.get('/reviews'),
         api.get('/coupons'),
-      ]);
-
-      const updates = {};
-      if (prodRes.status === 'fulfilled' && prodRes.value.data?.data) {
-        updates.products = prodRes.value.data.data;
-      }
-      if (catRes.status === 'fulfilled' && catRes.value.data?.data) {
-        updates.categories = catRes.value.data.data;
-        if (catRes.value.data.subcategories) updates.subcategories = catRes.value.data.subcategories;
-      }
-      if (brandRes.status === 'fulfilled' && brandRes.value.data?.data) {
-        updates.brands = brandRes.value.data.data;
-      }
-      if (bannerRes.status === 'fulfilled') {
-        if (bannerRes.value.data?.banners) updates.banners = bannerRes.value.data.banners;
-        if (bannerRes.value.data?.homepageSections) updates.homepageSections = bannerRes.value.data.homepageSections;
-      }
-      if (offerRes.status === 'fulfilled') {
-        if (offerRes.value.data?.offers) updates.offers = offerRes.value.data.offers;
-        if (offerRes.value.data?.flashSale) updates.flashSale = offerRes.value.data.flashSale;
-      }
-      if (settingsRes.status === 'fulfilled' && settingsRes.value.data?.data) {
-        updates.settings = settingsRes.value.data.data;
-      }
-      if (reviewRes.status === 'fulfilled' && reviewRes.value.data?.data) {
-        updates.reviews = reviewRes.value.data.data;
-      }
-      if (couponRes.status === 'fulfilled' && couponRes.value.data?.data) {
-        updates.coupons = couponRes.value.data.data;
-      }
+      ]).then(([brandRes, offerRes, settingsRes, reviewRes, couponRes]) => {
+        const updates = {};
+        if (brandRes.status === 'fulfilled' && brandRes.value.data?.data) {
+          updates.brands = brandRes.value.data.data;
+        }
+        if (offerRes.status === 'fulfilled') {
+          if (offerRes.value.data?.offers) updates.offers = offerRes.value.data.offers;
+          if (offerRes.value.data?.flashSale) updates.flashSale = offerRes.value.data.flashSale;
+        }
+        if (settingsRes.status === 'fulfilled' && settingsRes.value.data?.data) {
+          updates.settings = settingsRes.value.data.data;
+        }
+        if (reviewRes.status === 'fulfilled' && reviewRes.value.data?.data) {
+          updates.reviews = reviewRes.value.data.data;
+        }
+        if (couponRes.status === 'fulfilled' && couponRes.value.data?.data) {
+          updates.coupons = couponRes.value.data.data;
+        }
+        if (Object.keys(updates).length > 0) set(updates);
+      });
 
       // Load locally stored recent orders for guest sessions
       try {
         const storedOrders = JSON.parse(localStorage.getItem('shopvista_orders') || '[]');
         if (storedOrders.length > 0) {
-          updates.orders = storedOrders;
+          set({ orders: storedOrders });
         }
       } catch {}
 
-      updates.dataLoaded = true;
-      updates.dataLoading = false;
-      set(updates);
       get().checkAuth();
+      await Promise.allSettled([bannersTask, categoriesTask, productsTask, secondaryTask]);
+      set({ dataLoaded: true, dataLoading: false });
     } catch (err) {
       console.warn('Backend sync warning:', err);
-      set({ dataLoaded: true, dataLoading: false });
+      set({ bannersLoaded: true, categoriesLoaded: true, productsLoaded: true, dataLoaded: true, dataLoading: false });
     }
   },
 

@@ -3,9 +3,13 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import useStore from '../../store/useStore';
+import { optimizeImageUrl, buildImageSrcSet } from '../../utils/imageOptimizer';
+
+const HERO_IMAGE_SIZES = '(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 1280px';
+const HERO_IMAGE_WIDTHS = [480, 768, 1200];
 
 export default function HeroBanner() {
-  const { banners, dataLoaded } = useStore();
+  const { banners, bannersLoaded } = useStore();
   const activeBanners = banners.filter(b => b.active).sort((a, b) => a.displayOrder - b.displayOrder);
   const [current, setCurrent] = useState(0);
 
@@ -17,7 +21,7 @@ export default function HeroBanner() {
 
   // Reserve exact hero height while banners load from API to prevent CLS
   if (!activeBanners.length) {
-    if (!dataLoaded) {
+    if (!bannersLoaded) {
       return (
         <div
           className="relative h-[500px] md:h-[600px] overflow-hidden rounded-2xl mx-4 mt-4 bg-[#1a1a2e] border border-white/5"
@@ -41,6 +45,8 @@ export default function HeroBanner() {
   }
 
   const banner = activeBanners[current] || activeBanners[0];
+  const heroSrc = optimizeImageUrl(banner.image, { width: 1200, quality: 75 });
+  const heroSrcSet = buildImageSrcSet(banner.image, HERO_IMAGE_WIDTHS, 75);
 
   return (
     <div className="relative h-[500px] md:h-[600px] overflow-hidden rounded-2xl mx-4 mt-4 bg-[#1a1a2e]">
@@ -54,13 +60,15 @@ export default function HeroBanner() {
           className="absolute inset-0"
         >
           <img
-            src={banner.image}
+            src={heroSrc}
+            srcSet={heroSrcSet}
+            sizes={HERO_IMAGE_SIZES}
             alt={banner.title}
             width={1200}
             height={600}
             loading="eager"
             fetchPriority="high"
-            decoding="async"
+            decoding="sync"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />

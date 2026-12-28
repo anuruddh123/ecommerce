@@ -9,13 +9,13 @@ import Footer from './components/layout/Footer';
 
 // Pages - critical
 import HomePage from './pages/HomePage';
-import LoginPage from './pages/auth/LoginPage';
-import RegisterPage from './pages/auth/RegisterPage';
-import ForgotPasswordPage from './pages/auth/ForgotPasswordPage';
-import ResetPasswordPage from './pages/auth/ResetPasswordPage';
-import VerifyEmailPage from './pages/auth/VerifyEmailPage';
 
 // Lazy loaded pages
+const LoginPage = lazy(() => import('./pages/auth/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/auth/RegisterPage'));
+const ForgotPasswordPage = lazy(() => import('./pages/auth/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('./pages/auth/ResetPasswordPage'));
+const VerifyEmailPage = lazy(() => import('./pages/auth/VerifyEmailPage'));
 const ProductsPage = lazy(() => import('./pages/ProductsPage'));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
 const CartPage = lazy(() => import('./pages/CartPage'));
@@ -169,35 +169,45 @@ export default function App() {
         {/* Auth Routes */}
         <Route path="/auth/login" element={
           <div className="min-h-screen bg-[#0f0f1a]">
-            <LoginPage />
+            <Suspense fallback={<LoadingSpinner />}>
+              <LoginPage />
+            </Suspense>
           </div>
         } />
         <Route path="/login" element={<Navigate to="/auth/login" replace />} />
 
         <Route path="/auth/register" element={
           <div className="min-h-screen bg-[#0f0f1a]">
-            <RegisterPage />
+            <Suspense fallback={<LoadingSpinner />}>
+              <RegisterPage />
+            </Suspense>
           </div>
         } />
         <Route path="/register" element={<Navigate to="/auth/register" replace />} />
 
         <Route path="/auth/verify-email" element={
           <div className="min-h-screen bg-[#0f0f1a]">
-            <VerifyEmailPage />
+            <Suspense fallback={<LoadingSpinner />}>
+              <VerifyEmailPage />
+            </Suspense>
           </div>
         } />
         <Route path="/verify-email" element={<Navigate to="/auth/verify-email" replace />} />
 
         <Route path="/auth/forgot-password" element={
           <div className="min-h-screen bg-[#0f0f1a]">
-            <ForgotPasswordPage />
+            <Suspense fallback={<LoadingSpinner />}>
+              <ForgotPasswordPage />
+            </Suspense>
           </div>
         } />
         <Route path="/forgot-password" element={<Navigate to="/auth/forgot-password" replace />} />
 
         <Route path="/auth/reset-password" element={
           <div className="min-h-screen bg-[#0f0f1a]">
-            <ResetPasswordPage />
+            <Suspense fallback={<LoadingSpinner />}>
+              <ResetPasswordPage />
+            </Suspense>
           </div>
         } />
         <Route path="/reset-password" element={<Navigate to="/auth/reset-password" replace />} />

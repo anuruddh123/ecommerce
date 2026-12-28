@@ -5,6 +5,7 @@ import { Heart, ShoppingCart, Star, Zap, Eye } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import useStore from '../../store/useStore';
 import { formatCurrency } from '../../utils/helpers';
+import { optimizeImageUrl, buildImageSrcSet } from '../../utils/imageOptimizer';
 
 export default function ProductCard({ product, index = 0 }) {
   const navigate = useNavigate();
@@ -43,6 +44,10 @@ export default function ProductCard({ product, index = 0 }) {
   const isOutOfStock = product.stock === 0;
   const isLowStock = product.stock > 0 && product.stock <= (product.lowStockThreshold || 10);
 
+  const rawImg = product.thumbnail || product.images?.[0] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80';
+  const optimizedImg = optimizeImageUrl(rawImg, { width: 400, quality: 75 });
+  const imgSrcSet = buildImageSrcSet(rawImg, [300, 400, 600], 75);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -57,7 +62,9 @@ export default function ProductCard({ product, index = 0 }) {
         <div className="relative overflow-hidden bg-gradient-to-br from-slate-800/50 to-slate-900/50 aspect-square">
           {!imgError ? (
             <img
-              src={product.thumbnail || product.images?.[0] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80'}
+              src={optimizedImg}
+              srcSet={imgSrcSet}
+              sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
               alt={product.name}
               width={400}
               height={400}

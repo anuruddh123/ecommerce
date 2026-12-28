@@ -5,6 +5,7 @@ import { Zap, Clock, ShoppingCart } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import useStore from '../../store/useStore';
 import { formatCurrency } from '../../utils/helpers';
+import { optimizeImageUrl, buildImageSrcSet } from '../../utils/imageOptimizer';
 
 function CountdownTimer({ endTime }) {
   const [timeLeft, setTimeLeft] = useState({ hours: 0, minutes: 0, seconds: 0 });
@@ -95,7 +96,9 @@ export default function FlashSale() {
                   <Link to={`/products/${product.slug}`}>
                     <div className="aspect-square mb-3 rounded-lg overflow-hidden bg-white/5">
                       <img
-                        src={product.thumbnail}
+                        src={optimizeImageUrl(product.thumbnail, { width: 400, quality: 75 })}
+                        srcSet={buildImageSrcSet(product.thumbnail, [300, 400, 600], 75)}
+                        sizes="(max-width: 768px) 50vw, 25vw"
                         alt={product.name}
                         width={400}
                         height={400}
