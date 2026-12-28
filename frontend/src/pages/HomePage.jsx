@@ -276,18 +276,19 @@ export default function HomePage() {
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2">
                 {sections.newsletter?.title || 'Join Our Community'}
               </h2>
-              <p className="text-indigo-200 text-sm sm:text-base mb-5 sm:mb-6">
+              <p className="text-indigo-100 text-sm sm:text-base mb-5 sm:mb-6">
                 {sections.newsletter?.subtitle || 'Get exclusive deals and latest updates'}
               </p>
               <form onSubmit={e => { e.preventDefault(); }} className="flex flex-col sm:flex-row gap-3 w-full max-w-md mx-auto">
                 <input
                   type="email"
                   placeholder="Enter your email"
-                  className="w-full sm:flex-1 min-w-0 px-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-white/50 backdrop-blur-sm"
+                  aria-label="Email address for newsletter"
+                  className="w-full sm:flex-1 min-w-0 min-h-[44px] px-4 py-2.5 bg-white/15 border border-white/30 rounded-xl text-white placeholder-indigo-100 text-sm focus:outline-none focus:ring-2 focus:ring-white/70 backdrop-blur-sm"
                 />
                 <button
                   type="submit"
-                  className="w-full sm:w-auto shrink-0 whitespace-nowrap px-5 py-2.5 bg-white text-indigo-900 font-semibold rounded-xl text-sm hover:bg-slate-100 transition-colors shadow-md cursor-pointer"
+                  className="w-full sm:w-auto shrink-0 whitespace-nowrap min-h-[44px] px-5 py-2.5 bg-white text-indigo-900 font-semibold rounded-xl text-sm hover:bg-slate-100 transition-colors shadow-md cursor-pointer"
                 >
                   Subscribe
                 </button>

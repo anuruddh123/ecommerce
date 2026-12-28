@@ -11,10 +11,10 @@ export default function SectionHeader({ title, subtitle, viewAllLink, viewAllLab
       {viewAllLink && (
         <Link
           to={viewAllLink}
-          className="flex items-center gap-1 text-sm text-indigo-400 hover:text-indigo-300 transition-colors font-medium group"
+          className="inline-flex items-center gap-1 min-h-[44px] px-1 text-sm text-indigo-300 hover:text-indigo-200 transition-colors font-medium group whitespace-nowrap flex-shrink-0"
         >
           {viewAllLabel}
-          <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+          <ArrowRight size={14} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
         </Link>
       )}
     </div>

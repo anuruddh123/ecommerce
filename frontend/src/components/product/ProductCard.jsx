@@ -96,32 +96,33 @@ export default function ProductCard({ product, index = 0 }) {
             <button
               type="button"
               onClick={handleQuickView}
-              className="bg-white/90 hover:bg-white text-slate-900 p-2 rounded-lg transition-all shadow-md"
+              aria-label={`View ${product.name}`}
+              className="bg-white/90 hover:bg-white text-slate-900 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg transition-all shadow-md cursor-pointer"
               title="View Product"
             >
-              <Eye size={14} />
+              <Eye size={14} aria-hidden="true" />
             </button>
           </div>
 
           {/* Badges */}
           <div className="absolute top-2 left-2 flex flex-col gap-1 z-10">
             {product.discountPercentage > 0 && (
-              <span className="bg-gradient-to-r from-red-500 to-pink-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+              <span className="bg-gradient-to-r from-red-600 to-pink-700 text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm">
                 -{product.discountPercentage}%
               </span>
             )}
             {product.newArrival && (
-              <span className="bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+              <span className="bg-gradient-to-r from-emerald-700 to-teal-700 text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm">
                 NEW
               </span>
             )}
             {product.trending && (
-              <span className="bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5 shadow-sm">
-                <Zap size={9} /> HOT
+              <span className="bg-gradient-to-r from-orange-700 to-amber-700 text-white text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5 shadow-sm">
+                <Zap size={9} aria-hidden="true" /> HOT
               </span>
             )}
             {isOutOfStock && (
-              <span className="bg-slate-700 text-slate-300 text-[11px] font-medium px-2 py-0.5 rounded-full shadow-sm">
+              <span className="bg-slate-700 text-slate-200 text-[11px] font-medium px-2 py-0.5 rounded-full shadow-sm">
                 Sold Out
               </span>
             )}
@@ -131,12 +132,15 @@ export default function ProductCard({ product, index = 0 }) {
           <button
             type="button"
             onClick={handleWishlist}
-            className="absolute top-2 right-2 p-1.5 rounded-full glass border border-white/10 transition-all hover:scale-110 z-10"
+            aria-label={inWishlist ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+            aria-pressed={inWishlist}
+            className="absolute top-1.5 right-1.5 w-10 h-10 flex items-center justify-center rounded-full glass border border-white/10 transition-all hover:scale-110 z-10 cursor-pointer"
             title={inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}
           >
             <Heart
-              size={14}
-              className={`transition-colors ${inWishlist ? 'text-pink-500 fill-pink-500' : 'text-slate-300'}`}
+              size={16}
+              aria-hidden="true"
+              className={`transition-colors ${inWishlist ? 'text-pink-500 fill-pink-500' : 'text-slate-200'}`}
             />
           </button>
         </div>
@@ -157,15 +161,16 @@ export default function ProductCard({ product, index = 0 }) {
 
           <div>
             {/* Rating */}
-            <div className="flex items-center gap-1 mb-1.5">
+            <div className="flex items-center gap-1 mb-1.5" aria-label={`Rated ${product.rating || 5} out of 5 stars (${product.reviewCount || 0} reviews)`}>
               {[1, 2, 3, 4, 5].map(s => (
                 <Star
                   key={s}
                   size={10}
+                  aria-hidden="true"
                   className={s <= Math.round(product.rating || 5) ? 'text-amber-400 fill-amber-400' : 'text-slate-600 fill-slate-600'}
                 />
               ))}
-              <span className="text-xs text-slate-400 ml-1">({(product.reviewCount || 0).toLocaleString()})</span>
+              <span className="text-xs text-slate-400 ml-1" aria-hidden="true">({(product.reviewCount || 0).toLocaleString()})</span>
             </div>
 
             {/* Price */}
@@ -174,7 +179,7 @@ export default function ProductCard({ product, index = 0 }) {
                 {formatCurrency(displayPrice)}
               </span>
               {product.discountPrice && product.price !== product.discountPrice && (
-                <span className="text-xs text-slate-500 line-through">
+                <span className="text-xs text-slate-400 line-through">
                   {formatCurrency(product.price)}
                 </span>
               )}

@@ -23,17 +23,18 @@ export default function Footer() {
             </p>
             <div className="flex gap-3">
               {[
-                { icon: <span className="text-xs font-bold">f</span>, href: settings.socialLinks?.facebook, id: 'fb' },
-                { icon: <span className="text-xs font-bold">in</span>, href: settings.socialLinks?.instagram, id: 'ig' },
-                { icon: <span className="text-xs font-bold">𝕏</span>, href: settings.socialLinks?.twitter, id: 'tw' },
-                { icon: <span className="text-xs font-bold">▶</span>, href: settings.socialLinks?.youtube, id: 'yt' },
+                { icon: <span aria-hidden="true" className="text-sm font-bold">f</span>, label: 'Follow us on Facebook', href: settings.socialLinks?.facebook, id: 'fb' },
+                { icon: <span aria-hidden="true" className="text-sm font-bold">in</span>, label: 'Follow us on Instagram', href: settings.socialLinks?.instagram, id: 'ig' },
+                { icon: <span aria-hidden="true" className="text-sm font-bold">𝕏</span>, label: 'Follow us on X', href: settings.socialLinks?.twitter, id: 'tw' },
+                { icon: <span aria-hidden="true" className="text-sm font-bold">▶</span>, label: 'Subscribe on YouTube', href: settings.socialLinks?.youtube, id: 'yt' },
               ].map(social => (
                 <a
                   key={social.id}
                   href={social.href || '#'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-lg glass flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all"
+                  aria-label={social.label}
+                  className="w-11 h-11 rounded-lg glass flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-all"
                 >
                   {social.icon}
                 </a>
@@ -44,7 +45,7 @@ export default function Footer() {
           {/* Customer Service */}
           <div className="space-y-4">
             <h3 className="text-white font-semibold">Customer Service</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-1">
               {[
                 { label: 'My Account', path: '/account' },
                 { label: 'My Orders', path: '/account/orders' },
@@ -53,7 +54,7 @@ export default function Footer() {
                 { label: 'Track Order', path: '/account/orders' },
               ].map(link => (
                 <li key={link.label}>
-                  <Link to={link.path} className="text-slate-400 hover:text-white text-sm transition-colors">
+                  <Link to={link.path} className="inline-flex items-center min-h-[36px] py-1 text-slate-400 hover:text-white text-sm transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -64,7 +65,7 @@ export default function Footer() {
           {/* Quick Links */}
           <div className="space-y-4">
             <h3 className="text-white font-semibold">Quick Links</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-1">
               {[
                 { label: 'All Products', path: '/products' },
                 { label: 'Flash Sale', path: '/offers' },
@@ -73,7 +74,7 @@ export default function Footer() {
                 { label: 'Coupons & Offers', path: '/offers' },
               ].map(link => (
                 <li key={link.label}>
-                  <Link to={link.path} className="text-slate-400 hover:text-white text-sm transition-colors">
+                  <Link to={link.path} className="inline-flex items-center min-h-[36px] py-1 text-slate-400 hover:text-white text-sm transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -105,12 +106,12 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-white/5 py-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-slate-500 text-sm">
+          <p className="text-slate-400 text-sm">
             © {new Date().getFullYear()} {settings.storeName || 'ShopVista'}. All rights reserved.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             {['Privacy Policy', 'Terms of Service', 'Return Policy'].map(item => (
-              <Link key={item} to="/policies" className="text-slate-500 hover:text-slate-300 text-xs transition-colors">
+              <Link key={item} to="/policies" className="inline-flex items-center min-h-[36px] text-slate-400 hover:text-white text-xs transition-colors">
                 {item}
               </Link>
             ))}

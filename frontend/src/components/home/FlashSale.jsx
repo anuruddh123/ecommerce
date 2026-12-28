@@ -76,7 +76,7 @@ export default function FlashSale() {
                 <Zap size={20} className="text-amber-400" />
                 <h2 className="text-2xl font-bold text-white">{homepageSections.flashSale?.title || '⚡ Flash Sale'}</h2>
               </div>
-              <p className="text-indigo-200 text-sm">{homepageSections.flashSale?.subtitle}</p>
+              <p className="text-indigo-100 text-sm">{homepageSections.flashSale?.subtitle}</p>
             </div>
             <CountdownTimer endTime={flashSale.endTime} />
           </div>
@@ -111,12 +111,12 @@ export default function FlashSale() {
                     <div className="flex items-center gap-1 mb-2">
                       <span className="text-white font-bold text-sm">{formatCurrency(product.discountPrice || product.price)}</span>
                       {product.discountPrice && (
-                        <span className="text-indigo-300 text-xs line-through">{formatCurrency(product.price)}</span>
+                        <span className="text-indigo-100 text-xs line-through">{formatCurrency(product.price)}</span>
                       )}
                     </div>
                     {/* Stock progress */}
                     <div className="space-y-1 mb-3">
-                      <div className="flex justify-between text-xs text-indigo-200">
+                      <div className="flex justify-between text-xs text-indigo-100">
                         <span>Sold: {soldPercent}%</span>
                         <span>{product.stock} left</span>
                       </div>
@@ -131,10 +131,11 @@ export default function FlashSale() {
                     </div>
                   </Link>
                   <button
+                    type="button"
                     onClick={() => handleAddToCart(product)}
-                    className="w-full py-1.5 rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-semibold flex items-center justify-center gap-1 transition-all"
+                    className="w-full min-h-[40px] py-2 rounded-lg bg-white text-indigo-900 hover:bg-indigo-50 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   >
-                    <ShoppingCart size={12} />
+                    <ShoppingCart size={13} aria-hidden="true" />
                     Add to Cart
                   </button>
                 </motion.div>

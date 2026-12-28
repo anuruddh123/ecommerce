@@ -253,19 +253,40 @@ export default function ProductsPage() {
           {filters.category && (
             <span className="flex items-center gap-1 px-2 py-1 bg-indigo-500/20 text-indigo-300 rounded-full text-xs">
               {categories.find(c => c._id === filters.category)?.name}
-              <button onClick={() => handleFilter('category', null)}><X size={10} /></button>
+              <button
+                type="button"
+                onClick={() => handleFilter('category', null)}
+                aria-label="Remove category filter"
+                className="min-w-[24px] min-h-[24px] inline-flex items-center justify-center hover:text-white cursor-pointer"
+              >
+                <X size={12} aria-hidden="true" />
+              </button>
             </span>
           )}
           {filters.brand && (
             <span className="flex items-center gap-1 px-2 py-1 bg-indigo-500/20 text-indigo-300 rounded-full text-xs">
               {brands.find(b => b._id === filters.brand)?.name}
-              <button onClick={() => handleFilter('brand', null)}><X size={10} /></button>
+              <button
+                type="button"
+                onClick={() => handleFilter('brand', null)}
+                aria-label="Remove brand filter"
+                className="min-w-[24px] min-h-[24px] inline-flex items-center justify-center hover:text-white cursor-pointer"
+              >
+                <X size={12} aria-hidden="true" />
+              </button>
             </span>
           )}
           {filters.search && (
             <span className="flex items-center gap-1 px-2 py-1 bg-indigo-500/20 text-indigo-300 rounded-full text-xs">
               Search: {filters.search}
-              <button onClick={() => handleFilter('search', null)}><X size={10} /></button>
+              <button
+                type="button"
+                onClick={() => handleFilter('search', null)}
+                aria-label="Remove search filter"
+                className="min-w-[24px] min-h-[24px] inline-flex items-center justify-center hover:text-white cursor-pointer"
+              >
+                <X size={12} aria-hidden="true" />
+              </button>
             </span>
           )}
           <button onClick={clearAllFilters} className="text-xs text-red-400 hover:text-red-300">Clear all</button>
@@ -304,8 +325,13 @@ export default function ProductsPage() {
               >
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-white font-semibold">Filters</h3>
-                  <button onClick={() => setSidebarOpen(false)} className="text-slate-400 hover:text-white">
-                    <X size={20} />
+                  <button
+                    type="button"
+                    onClick={() => setSidebarOpen(false)}
+                    aria-label="Close filters"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-white cursor-pointer"
+                  >
+                    <X size={20} aria-hidden="true" />
                   </button>
                 </div>
                 <Sidebar />

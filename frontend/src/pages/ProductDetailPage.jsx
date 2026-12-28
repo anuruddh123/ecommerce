@@ -195,16 +195,20 @@ export default function ProductDetailPage() {
             {images.length > 1 && (
               <>
                 <button
+                  type="button"
                   onClick={() => setSelectedImage(i => Math.max(0, i - 1))}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 p-2 glass rounded-full border border-white/10 text-white hover:bg-white/20 transition-all"
+                  aria-label="Previous product image"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center glass rounded-full border border-white/10 text-white hover:bg-white/20 transition-all cursor-pointer"
                 >
-                  <ChevronLeft size={16} />
+                  <ChevronLeft size={18} aria-hidden="true" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setSelectedImage(i => Math.min(images.length - 1, i + 1))}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-2 glass rounded-full border border-white/10 text-white hover:bg-white/20 transition-all"
+                  aria-label="Next product image"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center glass rounded-full border border-white/10 text-white hover:bg-white/20 transition-all cursor-pointer"
                 >
-                  <ChevronRight size={16} />
+                  <ChevronRight size={18} aria-hidden="true" />
                 </button>
               </>
             )}
@@ -216,8 +220,11 @@ export default function ProductDetailPage() {
               {images.map((img, i) => (
                 <button
                   key={i}
+                  type="button"
                   onClick={() => setSelectedImage(i)}
-                  className={`w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${selectedImage === i ? 'border-indigo-500' : 'border-transparent opacity-60 hover:opacity-100'}`}
+                  aria-label={`View image ${i + 1} of ${product.name}`}
+                  aria-current={selectedImage === i ? 'true' : undefined}
+                  className={`w-16 h-16 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${selectedImage === i ? 'border-indigo-500' : 'border-transparent opacity-60 hover:opacity-100'}`}
                 >
                   <img
                     src={img}

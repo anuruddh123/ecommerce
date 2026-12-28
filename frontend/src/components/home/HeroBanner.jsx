@@ -111,24 +111,36 @@ export default function HeroBanner() {
       {activeBanners.length > 1 && (
         <>
           <button
+            type="button"
             onClick={() => setCurrent((current - 1 + activeBanners.length) % activeBanners.length)}
-            className="absolute left-4 top-1/2 -translate-y-1/2 p-2 glass rounded-full border border-white/10 text-white hover:bg-white/20 transition-all"
+            aria-label="Previous banner"
+            className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center glass rounded-full border border-white/10 text-white hover:bg-white/20 transition-all cursor-pointer"
           >
-            <ChevronLeft size={20} />
+            <ChevronLeft size={20} aria-hidden="true" />
           </button>
           <button
+            type="button"
             onClick={() => setCurrent((current + 1) % activeBanners.length)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 p-2 glass rounded-full border border-white/10 text-white hover:bg-white/20 transition-all"
+            aria-label="Next banner"
+            className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center glass rounded-full border border-white/10 text-white hover:bg-white/20 transition-all cursor-pointer"
           >
-            <ChevronRight size={20} />
+            <ChevronRight size={20} aria-hidden="true" />
           </button>
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-            {activeBanners.map((_, i) => (
+          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-0">
+            {activeBanners.map((item, i) => (
               <button
-                key={i}
+                key={item._id || i}
+                type="button"
                 onClick={() => setCurrent(i)}
-                className={`transition-all duration-300 rounded-full ${i === current ? 'w-6 h-2 bg-indigo-500' : 'w-2 h-2 bg-white/40'}`}
-              />
+                aria-label={`Go to slide ${i + 1}: ${item.title || 'Banner'}`}
+                aria-current={i === current ? 'true' : undefined}
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block transition-all duration-300 rounded-full ${i === current ? 'w-6 h-2 bg-indigo-500' : 'w-2 h-2 bg-white/60'}`}
+                />
+              </button>
             ))}
           </div>
         </>

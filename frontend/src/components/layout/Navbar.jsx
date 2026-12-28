@@ -143,9 +143,9 @@ export default function Navbar() {
                           <span className="text-lg">{cat.icon}</span>
                           <div>
                             <p className="font-medium">{cat.name}</p>
-                            <p className="text-xs text-slate-500">{cat.productCount} products</p>
+                            <p className="text-xs text-slate-400">{cat.productCount} products</p>
                           </div>
-                          <ChevronRight size={14} className="ml-auto text-slate-500" />
+                          <ChevronRight size={14} className="ml-auto text-slate-400" aria-hidden="true" />
                         </Link>
                       ))}
                     </motion.div>
@@ -155,34 +155,45 @@ export default function Navbar() {
             </div>
 
             {/* Right Actions */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-0.5 sm:gap-1.5">
               {/* Search */}
               <button
+                type="button"
                 onClick={() => setSearchOpen(true)}
-                className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all"
+                aria-label="Search products"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
               >
-                <Search size={20} />
+                <Search size={20} aria-hidden="true" />
               </button>
 
               {/* Wishlist */}
-              <Link to="/wishlist" className="relative p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                <Heart size={20} />
+              <Link
+                to="/wishlist"
+                aria-label={wishlistCount > 0 ? `Wishlist (${wishlistCount} items)` : 'Wishlist'}
+                className="relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all"
+              >
+                <Heart size={20} aria-hidden="true" />
                 {wishlistCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-pink-500 text-white text-xs flex items-center justify-center font-bold">
+                  <span aria-hidden="true" className="absolute top-1 right-1 w-4 h-4 rounded-full bg-pink-600 text-white text-[11px] flex items-center justify-center font-bold">
                     {wishlistCount}
                   </span>
                 )}
               </Link>
 
               {/* Cart */}
-              <Link to="/cart" className="relative p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                <ShoppingCart size={20} />
+              <Link
+                to="/cart"
+                aria-label={cartCount > 0 ? `Shopping cart (${cartCount} items)` : 'Shopping cart'}
+                className="relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all"
+              >
+                <ShoppingCart size={20} aria-hidden="true" />
                 {cartCount > 0 && (
                   <motion.span
                     key={cartCount}
                     initial={{ scale: 1.5 }}
                     animate={{ scale: 1 }}
-                    className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-indigo-500 text-white text-xs flex items-center justify-center font-bold"
+                    aria-hidden="true"
+                    className="absolute top-1 right-1 w-4 h-4 rounded-full bg-indigo-600 text-white text-[11px] flex items-center justify-center font-bold"
                   >
                     {cartCount}
                   </motion.span>
@@ -193,12 +204,15 @@ export default function Navbar() {
               {isAdmin && (
                 <div className="relative">
                   <button
+                    type="button"
                     onClick={() => setNotifOpen(!notifOpen)}
-                    className="relative p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all"
+                    aria-label={unreadNotif > 0 ? `Notifications (${unreadNotif} unread)` : 'Notifications'}
+                    aria-expanded={notifOpen}
+                    className="relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
                   >
-                    <Bell size={20} />
+                    <Bell size={20} aria-hidden="true" />
                     {unreadNotif > 0 && (
-                      <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-red-500 text-white text-xs flex items-center justify-center badge-pulse">
+                      <span aria-hidden="true" className="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-600 text-white text-[11px] flex items-center justify-center badge-pulse">
                         {unreadNotif}
                       </span>
                     )}
@@ -229,8 +243,11 @@ export default function Navbar() {
               {isAuthenticated ? (
                 <div className="relative" ref={userMenuRef}>
                   <button
+                    type="button"
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
-                    className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-white/10 transition-all"
+                    aria-label="Open account menu"
+                    aria-expanded={userMenuOpen}
+                    className="flex items-center gap-2 px-2 min-h-[44px] rounded-xl hover:bg-white/10 transition-all cursor-pointer"
                   >
                     <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-xs font-bold text-white">
                       {currentUser.name.charAt(0).toUpperCase()}
@@ -277,7 +294,7 @@ export default function Navbar() {
               ) : (
                 <Link
                   to="/auth/login"
-                  className="px-3 py-1.5 rounded-xl text-sm font-medium bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-500 hover:to-purple-500 transition-all shadow-lg shadow-indigo-500/25"
+                  className="px-3.5 min-h-[40px] inline-flex items-center rounded-xl text-sm font-medium bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-500 hover:to-purple-500 transition-all shadow-lg shadow-indigo-500/25"
                 >
                   Login
                 </Link>
@@ -285,10 +302,13 @@ export default function Navbar() {
 
               {/* Mobile menu toggle */}
               <button
+                type="button"
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all"
+                aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileOpen}
+                className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
               >
-                {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+                {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
               </button>
             </div>
           </div>
@@ -314,7 +334,7 @@ export default function Navbar() {
                   </Link>
                 ))}
                 <div className="border-t border-white/10 pt-2 mt-2">
-                  <p className="text-xs text-slate-500 px-3 mb-2">Categories</p>
+                  <p className="text-xs text-slate-400 px-3 mb-2">Categories</p>
                   {categories.filter(c => c.active).slice(0, 5).map(cat => (
                     <Link
                       key={cat._id}
@@ -362,15 +382,26 @@ export default function Navbar() {
                     value={searchQuery}
                     onChange={handleSearch}
                     placeholder="Search products, brands, categories..."
-                    className="flex-1 bg-transparent text-white placeholder:text-slate-500 outline-none text-lg"
+                    aria-label="Search products, brands, categories"
+                    className="flex-1 bg-transparent text-white placeholder:text-slate-400 outline-none text-lg"
                   />
                   {searchQuery && (
-                    <button type="button" onClick={() => { setSearchQuery(''); setSearchResults([]); }} className="text-slate-400 hover:text-white">
-                      <X size={18} />
+                    <button
+                      type="button"
+                      onClick={() => { setSearchQuery(''); setSearchResults([]); }}
+                      aria-label="Clear search"
+                      className="min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white cursor-pointer"
+                    >
+                      <X size={18} aria-hidden="true" />
                     </button>
                   )}
-                  <button type="button" onClick={() => setSearchOpen(false)} className="text-slate-400 hover:text-white">
-                    <X size={20} />
+                  <button
+                    type="button"
+                    onClick={() => setSearchOpen(false)}
+                    aria-label="Close search"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white cursor-pointer"
+                  >
+                    <X size={20} aria-hidden="true" />
                   </button>
                 </div>
 
@@ -391,7 +422,7 @@ export default function Navbar() {
                         <div className="text-right">
                           <p className="text-sm font-semibold text-indigo-400">{formatCurrency(product.discountPrice || product.price)}</p>
                           {product.discountPercentage > 0 && (
-                            <p className="text-xs text-slate-500 line-through">{formatCurrency(product.price)}</p>
+                            <p className="text-xs text-slate-400 line-through">{formatCurrency(product.price)}</p>
                           )}
                         </div>
                       </Link>
