@@ -241,24 +241,24 @@ export default function HomePage() {
       {/* Newsletter */}
       {sections.newsletter?.enabled !== false && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="clay-primary rounded-2xl p-8 text-center relative overflow-hidden">
+          <div className="clay-primary rounded-2xl p-5 sm:p-8 text-center relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/20 to-purple-600/20" />
             <div className="relative">
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2">
                 {sections.newsletter?.title || 'Join Our Community'}
               </h2>
-              <p className="text-indigo-200 mb-6">
+              <p className="text-indigo-200 text-sm sm:text-base mb-5 sm:mb-6">
                 {sections.newsletter?.subtitle || 'Get exclusive deals and latest updates'}
               </p>
-              <form onSubmit={e => { e.preventDefault(); }} className="flex gap-3 max-w-md mx-auto">
+              <form onSubmit={e => { e.preventDefault(); }} className="flex flex-col sm:flex-row gap-3 w-full max-w-md mx-auto">
                 <input
                   type="email"
                   placeholder="Enter your email"
-                  className="flex-1 px-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-white/50 backdrop-blur-sm"
+                  className="w-full sm:flex-1 min-w-0 px-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-white/50 backdrop-blur-sm"
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-white text-indigo-900 font-semibold rounded-xl text-sm hover:bg-slate-100 transition-colors shadow-md"
+                  className="w-full sm:w-auto shrink-0 whitespace-nowrap px-5 py-2.5 bg-white text-indigo-900 font-semibold rounded-xl text-sm hover:bg-slate-100 transition-colors shadow-md cursor-pointer"
                 >
                   Subscribe
                 </button>
